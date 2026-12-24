@@ -1,0 +1,242 @@
+{
+  "corpus_sha256": "a405ccb1e3ef8189e7d39b4ca6ab99ff6d36fc7e8445fc7cf54fab1ba780fe98",
+  "corpus_records": 114,
+  "source_ids": 63,
+  "queries": 10,
+  "methods": {
+    "token_overlap": {
+      "precision_at_3": 0.5,
+      "recall_at_3": 0.8666666666666667,
+      "mrr_at_3": 0.85,
+      "queries": [
+        {
+          "id": "Q01",
+          "retrieved": [
+            "study-004",
+            "ev-elite-bolt",
+            "ev-elite-yamal"
+          ],
+          "precision_at_3": 0.3333333333333333,
+          "recall_at_3": 1.0,
+          "rr_at_3": 1.0
+        },
+        {
+          "id": "Q02",
+          "retrieved": [
+            "study-009",
+            "study-010",
+            "study-003"
+          ],
+          "precision_at_3": 0.3333333333333333,
+          "recall_at_3": 0.5,
+          "rr_at_3": 0.5
+        },
+        {
+          "id": "Q03",
+          "retrieved": [
+            "study-006",
+            "study-007",
+            "study-005"
+          ],
+          "precision_at_3": 0.3333333333333333,
+          "recall_at_3": 0.5,
+          "rr_at_3": 0.5
+        },
+        {
+          "id": "Q04",
+          "retrieved": [
+            "study-015",
+            "study-016",
+            "ev-rsi-001"
+          ],
+          "precision_at_3": 0.6666666666666666,
+          "recall_at_3": 1.0,
+          "rr_at_3": 1.0
+        },
+        {
+          "id": "Q05",
+          "retrieved": [
+            "study-017",
+            "study-018",
+            "study-001"
+          ],
+          "precision_at_3": 0.6666666666666666,
+          "recall_at_3": 1.0,
+          "rr_at_3": 1.0
+        },
+        {
+          "id": "Q06",
+          "retrieved": [
+            "study-012",
+            "study-022",
+            "study-023"
+          ],
+          "precision_at_3": 0.6666666666666666,
+          "recall_at_3": 0.6666666666666666,
+          "rr_at_3": 0.5
+        },
+        {
+          "id": "Q07",
+          "retrieved": [
+            "study-047",
+            "study-048",
+            "study-012"
+          ],
+          "precision_at_3": 0.6666666666666666,
+          "recall_at_3": 1.0,
+          "rr_at_3": 1.0
+        },
+        {
+          "id": "Q08",
+          "retrieved": [
+            "study-045",
+            "study-012",
+            "ev-elite-yamal"
+          ],
+          "precision_at_3": 0.3333333333333333,
+          "recall_at_3": 1.0,
+          "rr_at_3": 1.0
+        },
+        {
+          "id": "Q09",
+          "retrieved": [
+            "study-001",
+            "study-013",
+            "study-002"
+          ],
+          "precision_at_3": 0.6666666666666666,
+          "recall_at_3": 1.0,
+          "rr_at_3": 1.0
+        },
+        {
+          "id": "Q10",
+          "retrieved": [
+            "study-009",
+            "study-001",
+            "study-005"
+          ],
+          "precision_at_3": 0.3333333333333333,
+          "recall_at_3": 1.0,
+          "rr_at_3": 1.0
+        }
+      ]
+    },
+    "bm25": {
+      "precision_at_3": 0.5666666666666667,
+      "recall_at_3": 0.9666666666666667,
+      "mrr_at_3": 0.95,
+      "queries": [
+        {
+          "id": "Q01",
+          "retrieved": [
+            "study-004",
+            "study-041",
+            "study-009"
+          ],
+          "precision_at_3": 0.3333333333333333,
+          "recall_at_3": 1.0,
+          "rr_at_3": 1.0
+        },
+        {
+          "id": "Q02",
+          "retrieved": [
+            "study-010",
+            "study-011",
+            "study-009"
+          ],
+          "precision_at_3": 0.6666666666666666,
+          "recall_at_3": 1.0,
+          "rr_at_3": 1.0
+        },
+        {
+          "id": "Q03",
+          "retrieved": [
+            "study-007",
+            "study-006",
+            "study-008"
+          ],
+          "precision_at_3": 0.6666666666666666,
+          "recall_at_3": 1.0,
+          "rr_at_3": 1.0
+        },
+        {
+          "id": "Q04",
+          "retrieved": [
+            "study-016",
+            "study-015",
+            "ev-rsi-001"
+          ],
+          "precision_at_3": 0.6666666666666666,
+          "recall_at_3": 1.0,
+          "rr_at_3": 1.0
+        },
+        {
+          "id": "Q05",
+          "retrieved": [
+            "study-017",
+            "study-018",
+            "study-048"
+          ],
+          "precision_at_3": 0.6666666666666666,
+          "recall_at_3": 1.0,
+          "rr_at_3": 1.0
+        },
+        {
+          "id": "Q06",
+          "retrieved": [
+            "study-024",
+            "study-023",
+            "study-022"
+          ],
+          "precision_at_3": 0.6666666666666666,
+          "recall_at_3": 0.6666666666666666,
+          "rr_at_3": 0.5
+        },
+        {
+          "id": "Q07",
+          "retrieved": [
+            "study-048",
+            "study-047",
+            "study-009"
+          ],
+          "precision_at_3": 0.6666666666666666,
+          "recall_at_3": 1.0,
+          "rr_at_3": 1.0
+        },
+        {
+          "id": "Q08",
+          "retrieved": [
+            "study-045",
+            "study-012",
+            "ev-maxv-001"
+          ],
+          "precision_at_3": 0.3333333333333333,
+          "recall_at_3": 1.0,
+          "rr_at_3": 1.0
+        },
+        {
+          "id": "Q09",
+          "retrieved": [
+            "study-001",
+            "study-013",
+            "study-002"
+          ],
+          "precision_at_3": 0.6666666666666666,
+          "recall_at_3": 1.0,
+          "rr_at_3": 1.0
+        },
+        {
+          "id": "Q10",
+          "retrieved": [
+            "study-009",
+            "study-047",
+            "study-001"
+          ],
+          "precision_at_3": 0.3333333333333333,
+          "recall_at_3": 1.0,
+          "rr_at_3": 1.0
+        }
+      ]
+    }
+  }
+}
