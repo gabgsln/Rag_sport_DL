@@ -1,0 +1,12 @@
+[
+  {"id":"Q01","query":"Which studies compare single-run and multiple-run sprint profiling methods?","relevant_ids":["study-004"]},
+  {"id":"Q02","query":"Can GPS or wearable devices measure a sprint force velocity profile reliably?","relevant_ids":["study-010","study-011"]},
+  {"id":"Q03","query":"How does resisted sprint training affect acceleration and the force velocity profile?","relevant_ids":["study-007","study-008"]},
+  {"id":"Q04","query":"Which reviews analyse plyometric training and the reactive strength index?","relevant_ids":["study-015","study-016"]},
+  {"id":"Q05","query":"How does muscle fascicle length relate to sprint performance in men and women?","relevant_ids":["study-017","study-018"]},
+  {"id":"Q06","query":"Which studies assess tendon load during jumps or changes to Achilles tendon stiffness?","relevant_ids":["study-021","study-022","study-023"]},
+  {"id":"Q07","query":"Which papers link foot contact kinematics or lower-limb stiffness to sprint running?","relevant_ids":["study-047","study-048"]},
+  {"id":"Q08","query":"Which study compares ankle-specific jumps with conventional vertical jumps for maximal acceleration?","relevant_ids":["study-045"]},
+  {"id":"Q09","query":"How does horizontal force orientation relate to acceleration in sprinting?","relevant_ids":["study-001","study-013"]},
+  {"id":"Q10","query":"How can you estimate sprint acceleration kinetics from running velocity data?","relevant_ids":["study-009"]}
+]
