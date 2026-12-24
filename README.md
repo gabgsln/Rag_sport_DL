@@ -1,87 +1,49 @@
-# RAG System — Sports Science Q&A
-**Deep Learning Project — Centrale Lyon 2025-2026**
+# Sports Science RAG
 
----
+A retrieval-augmented question answering project from Centrale Lyon. Given a question, the system retrieves evidence from a curated sports-science corpus and uses those passages to generate an answer.
 
-## What is this?
+**Try the offline retrieval evaluation first.** It uses the existing corpus, runs with the Python standard library and requires no API key or model download.
 
-I built a RAG (Retrieval-Augmented Generation) system around sports science. The idea is simple: instead of asking a generic LLM questions about sprint biomechanics or athlete recovery, the system first retrieves relevant chunks from a curated knowledge base, then generates an answer grounded in that evidence.
-
-The knowledge base covers sprint mechanics, ankle biomechanics, plyometrics, nutrition, recovery, and profiles of athletes like Mbappé, Lamine Yamal, Noah Lyles and Usain Bolt.
-
----
-
-## How to run
+## Run the retrieval evaluation
 
 ```bash
-pip install -r requirements.txt
-python3 rag_pipeline.py       # runs the full pipeline with evaluation
-python3 demo_interactive.py   # interactive Q&A in the terminal
+python3 eval/offline_retrieval.py
 ```
 
----
+The script compares two lexical baselines on 10 curated queries. The 114 corpus records are pooled into 63 source IDs before ranking so that evidence excerpts from the same source count once.
 
-## Project structure
+| Retriever | Precision@3 | Recall@3 | MRR@3 |
+| --- | ---: | ---: | ---: |
+| Unique token overlap | 0.500 | 0.867 | 0.850 |
+| BM25 | 0.567 | 0.967 | 0.950 |
 
+[Method and limitations](eval/README.md) · [Relevance labels](eval/relevance.json) · [Results per query](eval/results.json)
+
+The labels were selected with access to the corpus, so these numbers describe this small diagnostic set. A comparable dense-retrieval experiment would retain source IDs through chunking and use the same relevance judgments.
+
+## Run the full RAG pipeline
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+python3 -m pip install -r requirements.txt
+python3 rag_pipeline.py
+python3 demo_interactive.py
 ```
-rag_submission/
-├── rag_pipeline.py         # main pipeline: data → embeddings → ChromaDB → LLM → eval
-├── demo_interactive.py     # terminal Q&A interface
-├── rag_notebook.ipynb      # step-by-step notebook walkthrough
-├── requirements.txt
-├── data/
-│   └── sports_science_corpus.json   # 114 documents
-└── chroma_db/              # vector store, auto-created on first run (not tracked)
-```
 
----
+The full pipeline downloads model weights on its first run. FLAN-T5 Base is the default generator. The interactive demo also accepts `--model flan-t5-large` and `--model mistral`. The Mistral option uses a hosted Hugging Face endpoint and requires `HF_TOKEN`.
 
-## Technical choices
+## How the pipeline works
 
-### Dataset
-114 documents built manually — 51 scientific studies and 63 evidence chunks. Chunked with `RecursiveCharacterTextSplitter` (size 500, overlap 50).
+1. Load 114 corpus records, including study summaries and evidence excerpts, and split them into 500-character chunks with 50-character overlap.
+2. Embed chunks with Sentence Transformers and index them in ChromaDB using cosine similarity.
+3. Retrieve the most relevant passages and pass them to the generator. The project compares two embedding models and three prompt layouts.
 
-### Embeddings
-I compared two models:
+| File | Purpose |
+| --- | --- |
+| [rag_pipeline.py](rag_pipeline.py) | Build the index, retrieve passages, generate answers and run the original demo evaluation. |
+| [demo_interactive.py](demo_interactive.py) | Ask questions from the terminal. |
+| [rag_notebook.ipynb](rag_notebook.ipynb) | Walk through the components of the original course project. |
+| [eval/](eval/) | Reproduce the source-level lexical retrieval comparison. |
 
-| Model | Dimensions | Notes |
-|---|---|---|
-| `all-MiniLM-L6-v2` | 384 | main model, fast and accurate on English |
-| `paraphrase-multilingual-MiniLM-L12-v2` | 384 | tested as alternative, supports French too |
-
-### Vector database
-ChromaDB with cosine similarity and HNSW index. The collection is rebuilt on each run to stay in sync with the corpus.
-
-### LLMs
-Three options depending on what's available:
-
-| Model | Size | How |
-|---|---|---|
-| `google/flan-t5-base` | 250M | runs fully local, default |
-| `google/flan-t5-large` | 770M | local, slower |
-| `mistralai/Mistral-7B-Instruct-v0.3` | 7B | via HuggingFace free API, needs `HF_TOKEN` |
-
-### Prompt templates
-I tested three approaches and compared the outputs:
-- **XML-style** — the format from the course examples
-- **Structured** — frames the context as research excerpts, more neutral
-- **Minimal** — just context + question, no framing
-
-The structured template gave noticeably better answers, especially for open-ended questions.
-
----
-
-## Results
-
-| Metric | Value |
-|---|---|
-| Retrieval Precision@3 | ~0.75 avg across 8 test queries |
-| ChromaDB query latency | ~1.2ms |
-| Index build (114 docs) | ~2s |
-| flan-t5-base generation | 2–4s per query |
-
----
-
-## What I learned
-
-Retrieval quality is solid — both embedding models found the right chunks. The bottleneck is clearly the generation side: flan-t5 is limited on open-ended questions, and Mistral-7B is a big step up when you have access to it. Prompt framing makes a real difference too, especially telling the model it's a sports science expert before asking.
+The original script uses a keyword heuristic on eight queries. That diagnostic and the source-level labels above measure different things. Neither measures the factual accuracy of generated answers.
